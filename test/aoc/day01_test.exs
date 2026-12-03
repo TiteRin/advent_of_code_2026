@@ -51,6 +51,7 @@ defmodule AdventOfCode2026.Day01Test do
   ]
 
   @example_list_most_common [43, 57, 76]
+  @example_list_less_common [45, 55, 78]
   @example_solution 186_276
 
 
@@ -66,6 +67,12 @@ defmodule AdventOfCode2026.Day01Test do
 
     test "le résultat du puzzle est 186 276" do
       assert Day01.multiply(@example_list_most_common) == @example_solution
+    end
+  end
+
+  describe("part 2") do
+    test "les trois id les moins communs de l’exemple sont 45, 78, et 55" do
+      assert Day01.less_common(@example_list) |> Enum.sort() == @example_list_less_common
     end
   end
 end
